@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вайб-Сайты™ — курс по созданию сайтов с характером | WINGO</title>
+  <meta name="description" content="Онлайн-курс «Вайб-Сайты»: научим делать лендинги уровня дизайн-студий — стиль, типографика, цвет, сборка и публикация. 6 недель, 12 уроков.">
+  <link rel="icon" type="image/svg+xml" href="brand/logo-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===== Токены из DESIGN.md ===== */
+    :root {
+      --paper: #FFFFFF;
+      --tile: #F3F4F8;
+      --ink: #0B0B10;
+      --muted: #6E7382;
+      --line: #E7E9F0;
+      --accent: #4C7DFF;
+      --accent-soft: #EAF0FF;
+
+      --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px;
+      --s-6: 24px; --s-8: 32px; --s-12: 48px; --s-16: 64px;
+      --s-24: 96px; --s-32: 128px;
+
+      --r-lg: 28px;
+      --r-md: 20px;
+      --r-pill: 999px;
+
+      --font-display: 'Nunito', 'Arial Rounded MT Bold', 'Helvetica Neue', Arial, sans-serif;
+      --font-body: 'Manrope', 'Segoe UI', Roboto, Arial, sans-serif;
+
+      --shadow: 0 12px 32px rgba(11, 11, 16, .08);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--paper);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding-left: var(--s-6);
+      padding-right: var(--s-6);
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ===== Искра ===== */
+    .spark { display: inline-block; vertical-align: baseline; flex: none; }
+    .spark path { fill: var(--accent); }
+
+    /* ===== Кнопки ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--s-2);
+      padding: var(--s-4) var(--s-8);
+      border-radius: var(--r-pill);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 16px;
+      border: none;
+      cursor: pointer;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .btn--primary { background: var(--ink); color: var(--paper); }
+    .btn--ghost { background: var(--paper); color: var(--ink); border: 1.5px solid var(--line); }
+    .btn--paper { background: var(--paper); color: var(--ink); }
+
+    /* ===== Шапка ===== */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, .82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header__in {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+    .logo { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 900; font-size: 24px; letter-spacing: -0.02em; }
+    .logo sup { font-size: 10px; font-weight: 800; margin-left: 2px; }
+    .nav { display: flex; gap: var(--s-8); font-weight: 600; font-size: 15px; }
+    .nav a { color: var(--muted); transition: color .15s; }
+    .nav a:hover { color: var(--ink); }
+    .header .btn { padding: 10px 22px; font-size: 15px; }
+
+    /* ===== Герой ===== */
+    .hero {
+      position: relative;
+      padding: var(--s-24) 0 var(--s-16);
+      overflow: hidden;
+    }
+    .hero__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--s-2);
+      padding: var(--s-2) var(--s-4);
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: var(--r-pill);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      font-size: clamp(44px, 8vw, 96px);
+      margin: var(--s-6) 0;
+    }
+    .hero h1 sup { font-size: .35em; font-weight: 800; }
+    .hero__lead {
+      max-width: 560px;
+      font-size: 19px;
+      color: var(--muted);
+      margin-bottom: var(--s-8);
+    }
+    .hero__actions { display: flex; gap: var(--s-4); flex-wrap: wrap; }
+    .hero__stats {
+      display: flex;
+      gap: var(--s-8);
+      margin-top: var(--s-16);
+      padding-top: var(--s-8);
+      border-top: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+    .hero__stat b {
+      display: block;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 32px;
+      letter-spacing: -0.02em;
+    }
+    .hero__stat span { color: var(--muted); font-size: 14px; }
+    .hero .deco { position: absolute; pointer-events: none; }
+    .hero .deco--1 { top: 96px; right: 6%; }
+    .hero .deco--2 { top: 300px; right: 22%; opacity: .55; }
+
+    /* ===== Бегущая строка ===== */
+    .marquee {
+      background: var(--ink);
+      color: var(--paper);
+      overflow: hidden;
+      padding: var(--s-4) 0;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: .04em;
+      white-space: nowrap;
+    }
+    .marquee__track { display: inline-flex; gap: var(--s-8); animation: scroll 26s linear infinite; }
+    .marquee .spark path { fill: var(--accent); }
+    @keyframes scroll { to { transform: translateX(-50%); } }
+
+    /* ===== Секции ===== */
+    .section { padding: var(--s-24) 0 0; }
+    .section__label {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--s-2);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: var(--s-4);
+    }
+    .section__title { font-size: clamp(32px, 5vw, 56px); margin-bottom: var(--s-6); }
+    .section__lead { max-width: 600px; color: var(--muted); font-size: 18px; margin-bottom: var(--s-12); }
+
+    /* О курсе */
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-6); }
+    .card {
+      background: var(--tile);
+      border-radius: var(--r-lg);
+      padding: var(--s-8);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .card h3 { font-size: 22px; margin: var(--s-4) 0 var(--s-3); }
+    .card p { color: var(--muted); font-size: 15.5px; }
+
+    /* Программа */
+    .modules { border-top: 1px solid var(--line); }
+    .module {
+      display: grid;
+      grid-template-columns: 96px 1fr 1.2fr;
+      gap: var(--s-6);
+      align-items: baseline;
+      padding: var(--s-8) 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .module__num {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 28px;
+      color: var(--accent);
+    }
+    .module__name { font-family: var(--font-display); font-weight: 800; font-size: 24px; letter-spacing: -0.01em; }
+    .module__desc { color: var(--muted); font-size: 16px; }
+
+    /* Для кого */
+    .audience { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-6); }
+    .audience .card { background: var(--paper); border: 1.5px solid var(--line); }
+
+    /* Тарифы */
+    .pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-6); align-items: stretch; }
+    .price {
+      background: var(--tile);
+      border-radius: var(--r-lg);
+      padding: var(--s-8);
+      display: flex;
+      flex-direction: column;
+    }
+    .price--featured { background: var(--ink); color: var(--paper); position: relative; }
+    .price__tag {
+      position: absolute;
+      top: var(--s-6);
+      right: var(--s-6);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(76, 125, 255, .18);
+      color: #9DB9FF;
+      padding: 6px 14px;
+      border-radius: var(--r-pill);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .price__name { font-family: var(--font-display); font-weight: 800; font-size: 20px; }
+    .price__value { font-family: var(--font-display); font-weight: 900; font-size: 44px; letter-spacing: -0.02em; margin: var(--s-4) 0 var(--s-2); }
+    .price__value small { font-size: 18px; font-weight: 800; color: var(--muted); }
+    .price--featured .price__value small { color: #9BA0AE; }
+    .price__list { list-style: none; margin: var(--s-6) 0 var(--s-8); display: grid; gap: var(--s-3); font-size: 15.5px; }
+    .price__list li { display: flex; gap: var(--s-3); align-items: baseline; }
+    .price--featured .price__list { color: #D6D8E0; }
+    .price .btn { margin-top: auto; justify-content: center; }
+    .price:not(.price--featured) .btn--ghost { background: var(--paper); }
+
+    /* FAQ */
+    .faq { max-width: 760px; }
+    .faq details { border-bottom: 1px solid var(--line); }
+    .faq summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--s-4);
+      cursor: pointer;
+      list-style: none;
+      padding: var(--s-6) 0;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: -0.01em;
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after {
+      content: "+";
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--accent);
+      transition: transform .18s ease;
+      flex: none;
+    }
+    .faq details[open] summary::after { transform: rotate(45deg); }
+    .faq details p { color: var(--muted); padding: 0 0 var(--s-6); max-width: 640px; }
+
+    /* Финальный CTA */
+    .cta {
+      margin-top: var(--s-24);
+      background: var(--ink);
+      color: var(--paper);
+      border-radius: var(--r-lg);
+      padding: var(--s-16);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta h2 { font-size: clamp(32px, 5vw, 56px); margin-bottom: var(--s-4); }
+    .cta p { color: #B9BCC8; max-width: 480px; margin: 0 auto var(--s-8); }
+    .cta .deco { position: absolute; }
+    .cta .deco--1 { top: 32px; left: 6%; }
+    .cta .deco--2 { bottom: 40px; right: 8%; opacity: .6; }
+
+    /* Подвал */
+    .footer {
+      margin-top: var(--s-24);
+      background: var(--tile);
+      padding: var(--s-12) 0 var(--s-8);
+    }
+    .footer__in {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--s-6);
+      flex-wrap: wrap;
+    }
+    .footer__logo img { height: 28px; display: block; }
+    .footer__note { color: var(--muted); font-size: 14px; }
+
+    /* ===== Адаптив ===== */
+    @media (max-width: 860px) {
+      .nav { display: none; }
+      .cards, .audience, .pricing { grid-template-columns: 1fr; }
+      .module { grid-template-columns: 56px 1fr; }
+      .module__desc { grid-column: 2; }
+      .section { padding-top: var(--s-16); }
+      .hero { padding-top: var(--s-16); }
+      .cta { padding: var(--s-12) var(--s-6); }
+      .price--featured { order: -1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Шапка -->
+  <header class="header">
+    <div class="container header__in">
+      <a class="logo" href="#top" aria-label="WINGO — на главную">
+        <svg class="spark" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 1c.8 5.4 3.8 8.4 9.2 9.2-5.4.8-8.4 3.8-9.2 9.2-.8-5.4-3.8-8.4-9.2-9.2C8.2 9.4 11.2 6.4 12 1Z"/>
+        </svg>
+        WINGO<sup>™</sup>
+      </a>
+      <nav class="nav">
+        <a href="#about">О курсе</a>
+        <a href="#program">Программа</a>
+        <a href="#pricing">Тарифы</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn btn--primary" href="#pricing">Занять место</a>
+    </div>
+  </header>
+
+  <!-- Герой -->
+  <section class="hero" id="top">
+    <svg class="deco deco--1" width="72" height="72" viewBox="0 0 24 24" aria-hidden="true">
+      <path fill="#4C7DFF" d="M12 1c.8 5.4 3.8 8.4 9.2 9.2-5.4.8-8.4 3.8-9.2 9.2-.8-5.4-3.8-8.4-9.2-9.2C8.2 9.4 11.2 6.4 12 1Z"/>
+    </svg>
+    <svg class="deco deco--2" width="36" height="36" viewBox="0 0 24 24" aria-hidden="true">
+      <path fill="#4C7DFF" d="M12 1c.8 5.4 3.8 8.4 9.2 9.2-5.4.8-8.4 3.8-9.2 9.2-.8-5.4-3.8-8.4-9.2-9.2C8.2 9.4 11.2 6.4 12 1Z"/>
+    </svg>
+    <div class="container">
+      <span class="hero__badge">Онлайн-курс · 4 поток · старт 19 января</span>
+      <h1>Вайб-Сайты<sup>™</sup></h1>
+      <p class="hero__lead">
+        Курс о том, как делать сайты, которые чувствуются: стиль, типографика, цвет и детали.
+        Соберёте свой лендинг уровня дизайн-студии — за шесть недель, а не за годы практики.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#pricing">Занять место</a>
+        <a class="btn btn--ghost" href="#program">Смотреть программу</a>
+      </div>
+      <div class="hero__stats">
+        <div class="hero__stat"><b>6 недель</b><span>живых занятий</span></div>
+        <div class="hero__stat"><b>12 уроков</b><span>и 5 разборов работ</span></div>
+        <div class="hero__stat"><b>30 мест</b><span>в потоке — и всё</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Бегущая строка -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>ВАЙБ</span><svg class="spark" width="18" height="18" viewBox="0 0 24 24"><path d="M12 1c.8 5.4 3.8 8.4 9.2 9.2-5.4.8-8.4 3.8-9.2 9.2-.8-5.4-3.8-8.4-9.2-9.2C8.2 9.4 11.2 6.4 12 1Z"/></svg>
+      <span>СТИЛЬ</span><svg class="spark" width="18" height="18" viewBox="0 0 24 24"><path d="M12 1c.8 5.4 3.8 8.4 9.2 9.2-5.4.8-8.4 3.8-9.2 9.2-.8-5.4-3.8-8.4-9.2-9.2C8.2 9.4 11.2 6.4 12 1Z"/></svg>
+      <span>ТИПОГРАФИКА</span><svg class="spark" width="18" height="18" viewBox="0 0 24 24"><path d="M12 1c.8 5.4 3.8 8.4 9.2 9.2-5.4.8-8.4 3.8-9.2 9.2-.8-5.4-3.8-8.4-9.2-9.2C8.2 9.4 11.2 6.4 12 1Z"/></svg>
+      <span>СЕТКА</span><svg class="spark" width="18" height="18" viewBox="0 0 24 24"><path d="M12 1c.8 5.4 3.8 8.4 9.2 9.2-5.4.8-8.4 3.8-9.2 9.2-.8-5.4-3.8-8.4-9.2-9.2C8.2 9.4 11.2 6.4 12 1Z"/></svg>
+      <span>ЦВЕТ</span><svg class="spark" width="18" height="18" viewBox="0 0 24 24"><path d="M12 1c.8 5.4 3.8 8.4 9.2 9.2-5.4.8-8.4 3.8-9.2 9.2-.8-5.4-3.8-8.4-9.2-9.2C8.2 9.4 11.2 6.4 12 1Z"/></svg>
+      <span>ДЕТАЛИ</span><svg class="spark" width="18" height="18" viewBox="0 0 24 24"><path d="M12 1c.8 5.4 3.8 8.4 9.2 9.2-5.4.8-8.4 3.8-9.2 9.2-.8-5.4-3.8-8.4-9.2-9.2C8.2 9.4 11.2 6.4 12 1Z"/></svg>
+      <span>ВАЙБ</span><svg class="spark" width="18" height="18" viewBox="0 0 24 24"><path d="M12 1c.8 5.4 3.8 8.4 9.2 9.2-5.4.8-8.4 3.8-9.2 9.2-.8-5.4-3.8-8.4-9.2-9.2C8.2 9.4 11.2 6.4 12 1Z"/></svg>
+      <span>СТИЛЬ</span><svg class="spark" width="18" height="18" viewBox="0 0 24 24"><path d="M12 1c.8 5.4 3.8 8.4 9.2 9.2-5.4.8-8.4 3.8-9.2 9.2-.8-5.4-3.8-8.4-9.2-9.2C8.2 9.4 11.2 6.4 12 1Z"/></svg>
+      <span>ТИПОГРАФИКА</span><svg class="spark" width="18" height="18" viewBox="0 0 24 24"><path d="M12 1c.8 5.4 3.8 8.4 9.2 9.2-5.4.8-8.4 3.8-9.2 9.2-.8-5.4-3.8-8.4-9.2-9.2C8.2 9.4 11.2 6.4 12 1Z"/></svg>
+      <span>СЕТКА</span><svg class="spark" width="18" height="18" viewBox="0 0 24 24"><path d="M12 1c.8 5.4 3.8 8.4 9.2 9.2-5.4.8-8.4 3.8-9.2 9.2-.8-5.4-3.8-8.4-9.2-9.2C8.2 9.4 11.2 6.4 12 1Z"/></svg>
+      <span>ЦВЕТ</span><svg class="spark" width="18" height="18" viewBox="0 0 24 24"><path d="M12 1c.8 5.4 3.8 8.4 9.2 9.2-5.4.8-8.4 3.8-9.2 9.2-.8-5.4-3.8-8.4-9.2-9.2C8.2 9.4 11.2 6.4 12 1Z"/></svg>
+      <span>ДЕТАЛИ</span><svg class="spark" width="18" height="18" viewBox="0 0 24 24"><path d="M12 1c.8 5.4 3.8 8.4 9.2 9.2-5.4.8-8.4 3.8-9.2 9.2-.8-5.4-3.8-8.4-9.2-9.2C8.2 9.4 11.2 6.4 12 1Z"/></svg>
+    </div>
+  </div>
+
+  <!-- О курсе -->
+  <section class="section" id="about">
+    <div class="container">
+      <span class="section__label">
+        <svg class="spark" width="14" height="14" viewBox="0 0 24 24"><path d="M12 1c.8 5.4 3.8 8.4 9.2 9.2-5.4.8-8.4 3.8-9.2 9.2-.8-5.4-3.8-8.4-9.2-9.2C8.2 9.4 11.2 6.4 12 1Z"/></svg>
+        О курсе
+      </span>
+      <h2 class="section__title">Не «ещё один лендинг»,<br>а сайт с характером</h2>
+      <p class="section__lead">
+        Большинство сайтов собраны по шаблону и потому невидимы. Мы учим обратному:
+        находить вайб, держать сетку и доводить детали — так, чтобы сайт запоминался.
+      </p>
+      <div class="cards">
+        <article class="card">
+          <svg class="spark" width="28" height="28" viewBox="0 0 24 24"><path d="M12 1c.8 5.4 3.8 8.4 9.2 9.2-5.4.8-8.4 3.8-9.2 9.2-.8-5.4-3.8-8.4-9.2-9.2C8.2 9.4 11.2 6.4 12 1Z"/></svg>
+          <h3>Вайб, а не шаблон</h3>
+          <p>Учимся снимать стиль с референсов и собирать собственную визуальную систему: цвета, шрифты, формы, настроение.</p>
+        </article>
+        <article class="card">
+          <svg class="spark" width="28" height="28" viewBox="0 0 24 24"><path d="M12 1c.8 5.4 3.8 8.4 9.2 9.2-5.4.8-8.4 3.8-9.2 9.2-.8-5.4-3.8-8.4-9.2-9.2C8.2 9.4 11.2 6.4 12 1Z"/></svg>
+          <h3>Практика с первого урока</h3>
+          <p>Никакой сухой теории: каждый урок заканчивается готовым блоком вашего будущего лендинга.</p>
+        </article>
+        <article class="card">
+          <svg class="spark" width="28" height="28" viewBox="0 0 24 24"><path d="M12 1c.8 5.4 3.8 8.4 9.2 9.2-5.4.8-8.4 3.8-9.2 9.2-.8-5.4-3.8-8.4-9.2-9.2C8.2 9.4 11.2 6.4 12 1Z"/></svg>
+          <h3>Разборы каждой работы</h3>
+          <p>Живые разборы в мини-группах: показываем, что усилить, где воздуха не хватает, а где — наоборот, лишний декор.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Программа -->
+  <section class="section" id="program">
+    <div class="container">
+      <span class="section__label">
+        <svg class="spark" width="14" height="14" viewBox="0 0 24 24"><path d="M12 1c.8 5.4 3.8 8.4 9.2 9.2-5.4.8-8.4 3.8-9.2 9.2-.8-5.4-3.8-8.4-9.2-9.2C8.2 9.4 11.2 6.4 12 1Z"/></svg>
+        Программа
+      </span>
+      <h2 class="section__title">Шесть модулей —<br>от вайба до публикации</h2>
+      <p class="section__lead">К концу курса у вас будет опубликованный лендинг и понятная система, как повторить это снова.</p>
+      <div class="modules">
+        <div class="module">
+          <span class="module__num">01</span>
+          <span class="module__name">Вайб и референсы</span>
+          <span class="module__desc">Как находить стиль: мудборды, деконструкция чужих работ, формула «своего» визуального языка.</span>
+        </div>
+        <div class="module">
+          <span class="module__num">02</span>
+          <span class="module__name">Сетка и типографика</span>
+          <span class="module__desc">Дисциплина, которая даёт свободу: модульные сетки, шкалы отступов, работа с крупными заголовками.</span>
+        </div>
+        <div class="module">
+          <span class="module__num">03</span>
+          <span class="module__name">Цвет и характер</span>
+          <span class="module__desc">Палитры, которые запоминаются: один акцентный цвет, контраст, доступность без потери характера.</span>
+        </div>
+        <div class="module">
+          <span class="module__num">04</span>
+          <span class="module__name">Сборка лендинга</span>
+          <span class="module__desc">Собираем страницу целиком: Framer, Tilda или код — выбираете инструмент под свою задачу.</span>
+        </div>
+        <div class="module">
+          <span class="module__num">05</span>
+          <span class="module__name">Анимация и детали</span>
+          <span class="module__desc">Микровзаимодействия, скролл-сценарии, состояния кнопок — то, что отличает «сделано» от «сделано с вайбом».</span>
+        </div>
+        <div class="module">
+          <span class="module__num">06</span>
+          <span class="module__name">Публикация и портфолио</span>
+          <span class="module__desc">Деплой, домен, аналитика. Упаковываем работу в портфолио и учимся её показывать и продавать.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Для кого -->
+  <section class="section" id="audience">
+    <div class="container">
+      <span class="section__label">
+        <svg class="spark" width="14" height="14" viewBox="0 0 24 24"><path d="M12 1c.8 5.4 3.8 8.4 9.2 9.2-5.4.8-8.4 3.8-9.2 9.2-.8-5.4-3.8-8.4-9.2-9.2C8.2 9.4 11.2 6.4 12 1Z"/></svg>
+        Для кого
+      </span>
+      <h2 class="section__title">Кому зайдёт</h2>
+      <p class="section__lead">Опыт в дизайне не обязателен — важна насмотренность и желание делать красиво.</p>
+      <div class="audience">
+        <article class="card">
+          <h3>Новичкам</h3>
+          <p>Хотите войти в дизайн через практику и сразу сделать работу, которую не стыдно показать.</p>
+        </article>
+        <article class="card">
+          <h3>Дизайнерам</h3>
+          <p>Рисуете интерфейсы, но сайты получаются «как у всех». Добавим характера и уверенности в деталях.</p>
+        </article>
+        <article class="card">
+          <h3>Предпринимателям</h3>
+          <p>Нужен сайт для своего продукта, а платить студии миллион рано. Соберёте сами — и лучше, чем ожидали.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Тарифы -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <span class="section__label">
+        <svg class="spark" width="14" height="14" viewBox="0 0 24 24"><path d="M12 1c.8 5.4 3.8 8.4 9.2 9.2-5.4.8-8.4 3.8-9.2 9.2-.8-5.4-3.8-8.4-9.2-9.2C8.2 9.4 11.2 6.4 12 1Z"/></svg>
+        Тарифы
+      </span>
+      <h2 class="section__title">Выберите свой формат</h2>
+      <p class="section__lead">Рассрочка без переплат. Возврат в течение первой недели, если поймёте, что не ваше.</p>
+      <div class="pricing">
+        <article class="price">
+          <span class="price__name">Самостоятельный</span>
+          <span class="price__value">12 900 <small>₽</small></span>
+          <ul class="price__list">
+            <li>✦&nbsp; 12 уроков в записи</li>
+            <li>✦&nbsp; Чек-листы и шаблоны</li>
+            <li>✦&nbsp; Чат потока</li>
+            <li>✦&nbsp; Доступ 6 месяцев</li>
+          </ul>
+          <a class="btn btn--ghost" href="#faq">Выбрать</a>
+        </article>
+        <article class="price price--featured">
+          <span class="price__tag">
+            <svg class="spark" width="12" height="12" viewBox="0 0 24 24"><path d="M12 1c.8 5.4 3.8 8.4 9.2 9.2-5.4.8-8.4 3.8-9.2 9.2-.8-5.4-3.8-8.4-9.2-9.2C8.2 9.4 11.2 6.4 12 1Z"/></svg>
+            Чаще выбирают
+          </span>
+          <span class="price__name">С разборами</span>
+          <span class="price__value">24 900 <small>₽</small></span>
+          <ul class="price__list">
+            <li>✦&nbsp; Всё из «Самостоятельного»</li>
+            <li>✦&nbsp; 5 живых разборов ваших работ</li>
+            <li>✦&nbsp; Мини-группа до 10 человек</li>
+            <li>✦&nbsp; Обратная связь от кураторов</li>
+            <li>✦&nbsp; Доступ 12 месяцев</li>
+          </ul>
+          <a class="btn btn--paper" href="#faq">Занять место</a>
+        </article>
+        <article class="price">
+          <span class="price__name">Личный</span>
+          <span class="price__value">59 000 <small>₽</small></span>
+          <ul class="price__list">
+            <li>✦&nbsp; Всё из «С разборами»</li>
+            <li>✦&nbsp; 4 личные сессии 1-на-1</li>
+            <li>✦&nbsp; Помощь с портфолио</li>
+            <li>✦&nbsp; Бессрочный доступ</li>
+          </ul>
+          <a class="btn btn--ghost" href="#faq">Выбрать</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container">
+      <span class="section__label">
+        <svg class="spark" width="14" height="14" viewBox="0 0 24 24"><path d="M12 1c.8 5.4 3.8 8.4 9.2 9.2-5.4.8-8.4 3.8-9.2 9.2-.8-5.4-3.8-8.4-9.2-9.2C8.2 9.4 11.2 6.4 12 1Z"/></svg>
+        FAQ
+      </span>
+      <h2 class="section__title">Частые вопросы</h2>
+      <p class="section__lead">Не нашли ответ — напишите нам, поможем разобраться.</p>
+      <div class="faq">
+        <details>
+          <summary>Нужен ли опыт в дизайне или коде?</summary>
+          <p>Нет. Курс построен от простого к сложному: первые два модуля закрывают базу стиля и сетки. Код не обязателен — есть треки на Framer и Tilda, а желающим даём вводный модуль по вёрстке.</p>
+        </details>
+        <details>
+          <summary>Сколько времени нужно уделять в неделю?</summary>
+          <p>4–6 часов: два урока по 60–90 минут и практика. Все занятия записываются, так что можно учиться в своём темпе и догонять без потерь.</p>
+        </details>
+        <details>
+          <summary>Какие инструменты понадобятся?</summary>
+          <p>Достаточно ноутбука и бесплатных тарифов Figma и Framer (или Tilda). Всё остальное — шаблоны, чек-листы, библиотеки референсов — выдаём на курсе.</p>
+        </details>
+        <details>
+          <summary>Что я получу в конце курса?</summary>
+          <p>Опубликованный лендинг на своём домене, оформленный кейс в портфолио и сертификат о прохождении. На тарифе «Личный» — ещё и помощь с упаковкой портфолио под заказчиков.</p>
+        </details>
+        <details>
+          <summary>А если курс мне не подойдёт?</summary>
+          <p>В течение первой недели вернём полную стоимость без вопросов — просто напишите в чат потока или на почту.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Финальный CTA -->
+  <section class="section">
+    <div class="container">
+      <div class="cta">
+        <svg class="deco deco--1" width="56" height="56" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4C7DFF" d="M12 1c.8 5.4 3.8 8.4 9.2 9.2-5.4.8-8.4 3.8-9.2 9.2-.8-5.4-3.8-8.4-9.2-9.2C8.2 9.4 11.2 6.4 12 1Z"/>
+        </svg>
+        <svg class="deco deco--2" width="32" height="32" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4C7DFF" d="M12 1c.8 5.4 3.8 8.4 9.2 9.2-5.4.8-8.4 3.8-9.2 9.2-.8-5.4-3.8-8.4-9.2-9.2C8.2 9.4 11.2 6.4 12 1Z"/>
+        </svg>
+        <h2>Сделай сайт,<br>который чувствуется</h2>
+        <p>Четвёртый поток стартует 19 января. Осталось 30 мест — дальше пауза до весны.</p>
+        <a class="btn btn--paper" href="#pricing">Занять место</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Подвал -->
+  <footer class="footer">
+    <div class="container footer__in">
+      <a class="footer__logo" href="#top" aria-label="WINGO">
+        <img src="brand/logo.svg" alt="WINGO™">
+      </a>
+      <span class="footer__note">© 2026 WINGO · Курс «Вайб-Сайты». Сделано с вайбом ✦</span>
+    </div>
+  </footer>
+
+</body>
+</html>

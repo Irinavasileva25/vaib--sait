@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 96" role="img" aria-label="WINGO">
+  <!-- Версия логотипа для тёмного фона: тёплый белый леттеринг, бирюзовая искра -->
+  <path fill="#22B8CD" d="M30 8c1.9 12.8 9.9 20.8 22.7 22.7C39.9 32.6 31.9 40.6 30 53.4 28.1 40.6 20.1 32.6 7.3 30.7 20.1 28.8 28.1 20.8 30 8Z"/>
+  <text x="66" y="66" font-family="Nunito, 'Arial Rounded MT Bold', 'Helvetica Neue', Arial, sans-serif"
+        font-size="54" font-weight="900" letter-spacing="-1.5" fill="#F4F3EF">WINGO</text>
+  <text x="322" y="30" font-family="Nunito, Arial, sans-serif" font-size="16" font-weight="800" fill="#F4F3EF">™</text>
+</svg>
