@@ -69,6 +69,8 @@
 
     /* ===== Кнопки ===== */
     .btn {
+      position: relative;
+      overflow: hidden;
       display: inline-flex;
       align-items: center;
       gap: var(--s-2);
@@ -81,10 +83,25 @@
       cursor: pointer;
       transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
     }
-    .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
-    .btn--primary { background: var(--ink); color: var(--paper); }
+    .btn:hover { transform: translateY(-2px); }
+    .btn--primary { background: var(--ink); color: var(--paper); box-shadow: 0 6px 24px rgba(76, 125, 255, .35); }
+    .btn--primary:hover { box-shadow: 0 10px 36px rgba(76, 125, 255, .5); }
     .btn--ghost { background: var(--paper); color: var(--ink); border: 1.5px solid var(--line); }
-    .btn--paper { background: var(--paper); color: var(--ink); }
+    .btn--ghost:hover { box-shadow: 0 8px 28px rgba(76, 125, 255, .22); }
+    .btn--paper { background: var(--paper); color: var(--ink); box-shadow: 0 6px 24px rgba(76, 125, 255, .3); }
+    .btn--paper:hover { box-shadow: 0 10px 36px rgba(76, 125, 255, .45); }
+
+    /* Волна (ripple) из точки клика */
+    .btn .ripple {
+      position: absolute;
+      border-radius: 50%;
+      transform: scale(0);
+      animation: ripple .6s ease-out forwards;
+      background: rgba(255, 255, 255, .35);
+      pointer-events: none;
+    }
+    .btn--ghost .ripple, .btn--paper .ripple { background: rgba(76, 125, 255, .25); }
+    @keyframes ripple { to { transform: scale(4); opacity: 0; } }
 
     /* ===== Шапка ===== */
     .header {
@@ -618,6 +635,23 @@
       <span class="footer__note">© 2026 WINGO · Курс «Вайб-Сайты». Сделано с вайбом ✦</span>
     </div>
   </footer>
+
+  <script>
+    // Волна-ripple из точки клика на всех кнопках
+    document.querySelectorAll('.btn').forEach(function (btn) {
+      btn.addEventListener('pointerdown', function (e) {
+        var r = btn.getBoundingClientRect();
+        var d = Math.max(r.width, r.height);
+        var ripple = document.createElement('span');
+        ripple.className = 'ripple';
+        ripple.style.width = ripple.style.height = d + 'px';
+        ripple.style.left = (e.clientX - r.left - d / 2) + 'px';
+        ripple.style.top = (e.clientY - r.top - d / 2) + 'px';
+        btn.appendChild(ripple);
+        setTimeout(function () { ripple.remove(); }, 650);
+      });
+    });
+  </script>
 
 </body>
 </html>

@@ -76,6 +76,8 @@
 
     /* ===== Кнопки ===== */
     .btn {
+      position: relative;
+      overflow: hidden;
       display: inline-flex;
       align-items: center;
       gap: var(--s-2);
@@ -86,13 +88,27 @@
       font-size: 16px;
       border: none;
       cursor: pointer;
-      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
     }
     .btn:hover { transform: translateY(-2px); }
-    .btn--primary { background: var(--ink); color: #0F1013; }
+    .btn--primary { background: var(--ink); color: #0F1013; box-shadow: 0 6px 24px rgba(34, 184, 205, .3); }
+    .btn--primary:hover { box-shadow: 0 10px 36px rgba(34, 184, 205, .45); }
     .btn--ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
-    .btn--ghost:hover { border-color: rgba(255,255,255,.25); }
-    .btn--dark { background: #0F1013; color: var(--ink); }
+    .btn--ghost:hover { border-color: rgba(255,255,255,.25); box-shadow: 0 8px 28px rgba(34, 184, 205, .18); }
+    .btn--dark { background: #0F1013; color: var(--ink); box-shadow: 0 6px 24px rgba(34, 184, 205, .25); }
+    .btn--dark:hover { box-shadow: 0 10px 36px rgba(34, 184, 205, .4); }
+
+    /* Волна (ripple) из точки клика */
+    .btn .ripple {
+      position: absolute;
+      border-radius: 50%;
+      transform: scale(0);
+      animation: ripple .6s ease-out forwards;
+      background: rgba(255, 255, 255, .25);
+      pointer-events: none;
+    }
+    .btn--primary .ripple { background: rgba(34, 184, 205, .35); }
+    @keyframes ripple { to { transform: scale(4); opacity: 0; } }
 
     /* ===== Шапка ===== */
     .header {
@@ -637,6 +653,23 @@
       <span class="footer__note">© 2026 WINGO · Курс «Вайб-Сайты». Сделано с вайбом ✦</span>
     </div>
   </footer>
+
+  <script>
+    // Волна-ripple из точки клика на всех кнопках
+    document.querySelectorAll('.btn').forEach(function (btn) {
+      btn.addEventListener('pointerdown', function (e) {
+        var r = btn.getBoundingClientRect();
+        var d = Math.max(r.width, r.height);
+        var ripple = document.createElement('span');
+        ripple.className = 'ripple';
+        ripple.style.width = ripple.style.height = d + 'px';
+        ripple.style.left = (e.clientX - r.left - d / 2) + 'px';
+        ripple.style.top = (e.clientY - r.top - d / 2) + 'px';
+        btn.appendChild(ripple);
+        setTimeout(function () { ripple.remove(); }, 650);
+      });
+    });
+  </script>
 
 </body>
 </html>
